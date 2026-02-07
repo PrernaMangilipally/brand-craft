@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BrandCraft – Logo Generator</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #667eea, #764ba2);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.container {
+  background: #1f1f1f;
+  padding: 25px;
+  width: 480px;
+  border-radius: 14px;
+}
+
+h1, h3 {
+  text-align: center;
+}
+
+input, select, button {
+  width: 100%;
+  padding: 10px;
+  margin-top: 10px;
+  border-radius: 6px;
+  border: none;
+}
+
+button {
+  background: #ff9800;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.output {
+  margin-top: 20px;
+}
+
+.logo-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.logo {
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+.logo.circle {
+  border-radius: 50%;
+}
+
+.logo.outline {
+  background: transparent !important;
+  border: 2px solid;
+}
+
+.logo.shadow {
+  box-shadow: 0 6px 15px rgba(0,0,0,0.4);
+}
+
+.story {
+  max-height: 220px;
+  overflow-y: auto;
+  background: #2a2a2a;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  line-height: 1.6;
+}
+
+.name-types {
+  background: #2a2a2a;
+  padding: 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🎨 BrandCraft</h1>
+
+  <input id="industry" placeholder="Industry (Tech, Food, Fashion)">
+  
+  <select id="color">
+    <option value="#2196f3">Blue</option>
+    <option value="#000000">Black</option>
+    <option value="#e91e63">Pink</option>
+    <option value="#4caf50">Green</option>
+    <option value="#9c27b0">Purple</option>
+  </select>
+
+  <select id="font">
+    <option value="Sans-serif">Sans-serif</option>
+    <option value="Serif">Serif</option>
+    <option value="Monospace">Monospace</option>
+    <option value="Cursive">Cursive</option>
+  </select>
+
+  <button onclick="generateBrand()">Generate Brand</button>
+
+  <div class="output" id="output"></div>
+</div>
+
+<script>
+function generateBrand() {
+
+  const industry = document.getElementById("industry").value || "Startup";
+  const color = document.getElementById("color").value;
+  const font = document.getElementById("font").value;
+
+  const nameTypes = {
+    Modern: ["Brandora", "Zenvy", "Markora"],
+    Classic: ["Crestwell", "Oak & Co", "Heritage"],
+    Tech: ["Nexlify", "Codeon", "Pixelix"],
+    Playful: ["Bubblo", "Snappy", "Fizzio"],
+    Premium: ["Luxora", "Velaré", "Aureon"]
+  };
+
+  const allNames = Object.values(nameTypes).flat();
+  const brand = allNames[Math.floor(Math.random() * allNames.length)];
+
+  const taglines = [
+    "Designing brands that speak louder.",
+    "Where identity meets imagination.",
+    "Crafting bold ideas into timeless brands.",
+    "Inspired design for modern visionaries."
+  ];
+
+  const tagline = taglines[Math.floor(Math.random() * taglines.length)];
+
+  const story = `
+    ${brand} was born from a passion for creativity and strategic thinking in the ${industry} space.
+    From its earliest days, the brand focused on transforming abstract ideas into powerful visual
+    identities that connect with people emotionally and intellectually.
+
+    Every logo, color, and typeface is carefully designed to tell a story — one that reflects
+    authenticity, innovation, and long-term vision. ${brand} believes that branding is more than
+    aesthetics; it’s a language that defines trust, credibility, and ambition.
+
+    Today, ${brand} continues to help businesses stand out in crowded markets by delivering
+    meaningful design experiences that grow alongside the brands they represent.
+  `;
+
+  document.getElementById("output").innerHTML = `
+    <h3 style="color:${color}; font-family:${font}">${brand}</h3>
+    <p style="text-align:center; font-style:italic;">"${tagline}"</p>
+
+    <p><strong>📖 Brand Story</strong></p>
+    <div class="story">${story}</div>
+
+    <p><strong>🧠 Brand Name Styles</strong></p>
+    <div class="name-types">
+      <strong>Modern:</strong> ${nameTypes.Modern.join(", ")}<br>
+      <strong>Classic:</strong> ${nameTypes.Classic.join(", ")}<br>
+      <strong>Tech:</strong> ${nameTypes.Tech.join(", ")}<br>
+      <strong>Playful:</strong> ${nameTypes.Playful.join(", ")}<br>
+      <strong>Premium:</strong> ${nameTypes.Premium.join(", ")}
+    </div>
+
+    <p><strong>🎨 Logo Design Variations</strong></p>
+
+    <div class="logo-grid">
+      <div class="logo shadow" style="background:${color}; font-family:${font}">
+        ${brand}
+      </div>
+
+      <div class="logo circle" style="background:${color}; font-family:${font}">
+        ${brand[0]}
+      </div>
+
+      <div class="logo outline" style="border-color:${color}; color:${color}; font-family:${font}">
+        ${brand}
+      </div>
+
+      <div class="logo shadow" style="background:#fff; color:${color}; font-family:${font}">
+        ★ ${brand}
+      </div>
+    </div>
+  `;
+}
+</script>
+
+</body>
+</html>
